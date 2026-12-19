@@ -1,9 +1,17 @@
+const Part = (props) => {
+  return (
+    <p>
+      {props.part} {props.exercises}
+    </p>
+  )
+}
+
 const Content = (props) => {
     return (
         <div>
-            <p>{props.content[0].part1} {props.content[0].exercises1}</p>
-            <p>{props.content[0].part2} {props.content[0].exercises2}</p>
-            <p>{props.content[0].part3} {props.content[0].exercises3}</p>
+            <Part part={props.content[0].part1} exercises={props.content[0].exercises1} />
+            <Part part={props.content[0].part2} exercises={props.content[0].exercises2} />
+            <Part part={props.content[0].part3} exercises={props.content[0].exercises3} />
         </div>
     )
 }
