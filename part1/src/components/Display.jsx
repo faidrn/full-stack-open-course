@@ -1,7 +1,4 @@
-const Display = (props) => {
-    return (
-        <div>{props.counter}</div>
-    )
-}
+const Display = ({ counter }) => <div>{counter}</div>
+    
 
 export default Display
