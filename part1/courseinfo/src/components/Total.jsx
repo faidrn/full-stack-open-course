@@ -1,7 +1,8 @@
 const Total = (props) => {
-    const total = props.total[0].exercises1 +
-        props.total[0].exercises2 +
-        props.total[0].exercises3
+    
+    const total = props.part1.exercises +
+        props.part2.exercises +
+        props.part3.exercises
 
     return (
         <div>
