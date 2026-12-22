@@ -1,5 +1,30 @@
-import { use } from "react"
 import { useState } from "react"
+
+const History = (props) => {
+  if (props.allClicks.length === 0) {
+    return (
+      <div>
+        the app is used by pressing the buttons
+      </div>
+    )
+  }
+
+  return (
+    <div>
+      button press history: {props.allClicks.join(' ')}
+    </div>
+  )
+}
+
+const Button = ({ handleClick, text }) => {
+  return (
+    <button
+      onClick={handleClick}
+    >
+      {text}
+    </button>
+  )
+}
 
 
 const App = () => {
@@ -10,10 +35,8 @@ const App = () => {
   
   const handleLeftClick = () => {
     setAllClicks(allClicks.concat('L')) // concat agrega un nuevo elemento al array, no muta al array existente sino que devuelve una nueva copia del array con el elemento agregado
-    console.log('left before', left)
     const updatedLeft = left + 1
     setLeft(updatedLeft)
-    console.log('left after', updatedLeft)
     setTotal(updatedLeft + right)
   }
   
@@ -29,11 +52,10 @@ const App = () => {
   return (
     <div>
       {left}
-      <button onClick={handleLeftClick}>left</button>
-      <button onClick={handleRightClick}>right</button>
+      <Button handleClick={handleLeftClick} text='left' />
+      <Button handleClick={handleRightClick} text='right' />
       {right}
-      <p>{allClicks.join(' ')}</p> {/*Llamamos al método join en el array allClicks, que une todos los elementos en un solo string, separados por el string pasado como parámetro de la función, que en nuestro caso es un espacio vacío. */}
-      <p>Total {total}</p>
+      <History allClicks={allClicks} />
     </div>
   )
 }
