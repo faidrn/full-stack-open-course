@@ -21,7 +21,7 @@ const Course = ({ course }) => (
   </div>
 )
 
-const Total = (props) => <p>Number of exercises {props.total}</p>
+const Total = (props) => <h3>Total of {props.total} exercises</h3>
 
 const App = () => {
   const course = {
