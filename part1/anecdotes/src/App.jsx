@@ -21,15 +21,26 @@ function App() {
     'Conceptual integrity is the most important consideration in system design.'
   ]
 
+  const [votes, setVotes] = useState(new Array(anecdotes.length).fill(0))
+
   const handleClick = () => {
     const max = anecdotes.length
     const randomNumber = Math.floor(Math.random() * max);
     setSelected(randomNumber)
   }
 
+  const handleVote = () => {
+    const copy = [...votes]
+    copy[selected] += 1
+    console.log(copy)
+    setVotes(copy)
+  }
+
   return (
     <div>
       <h1>{anecdotes[selected]}</h1>
+      <p>has {votes[selected]} votes</p>
+      <button onClick={handleVote}>vote</button>
       <button onClick={handleClick}>next anecdote</button>
     </div>
   )
