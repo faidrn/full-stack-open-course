@@ -26,13 +26,19 @@ const Statistics  = ({ good, neutral, bad }) => {
 
   return (
     <div>
-      <p>Good {good}</p>
-      <p>Neutral {neutral}</p>
-      <p>Bad {bad}</p>
-      <p>All {all}</p>
-      <p>Average {average}</p>
-      <p>Positive {positive} %</p>
+      <StatisticLine text='Good' value={good} />
+      <StatisticLine text='Neutral' value={neutral} />
+      <StatisticLine text='Bad' value={bad} />
+      <StatisticLine text='All' value={all} />
+      <StatisticLine text='Average' value={average} />
+      <StatisticLine text='Positive' value={positive} symbol='%' />
     </div>
+  )
+}
+
+const StatisticLine = ({ text, value, symbol}) => {
+  return (
+    <p>{text} {value} {symbol}</p>
   )
 }
 
