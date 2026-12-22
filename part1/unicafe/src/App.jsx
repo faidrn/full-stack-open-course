@@ -14,6 +14,26 @@ const Button = ({ handleClick, text }) => {
   )
 }
 
+const Statistics  = ({
+  good, 
+  neutral,
+  bad, 
+  total, 
+  average, 
+  positive
+}) => {
+  return (
+    <div>
+      <p>Good {good}</p>
+      <p>Neutral {neutral}</p>
+      <p>Bad {bad}</p>
+      <p>All {total}</p>
+      <p>Average {average}</p>
+      <p>Positive {positive} %</p>
+    </div>
+  )
+}
+
 
 const App = () => {
   const [good, setGood] = useState(0)
@@ -75,12 +95,14 @@ const App = () => {
         text='Bad'      
       />
       <Title text='Statistics' />
-      <p>Good {good}</p>
-      <p>Neutral {neutral}</p>
-      <p>Bad {bad}</p>
-      <p>All {total}</p>
-      <p>Average {average}</p>
-      <p>Positive {positive} %</p>
+      <Statistics 
+        good={good} 
+        neutral={neutral}
+        bad={bad}
+        total={total}
+        average={average}
+        positive={positive}
+      />
     </div>
   )
 }
