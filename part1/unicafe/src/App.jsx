@@ -19,38 +19,68 @@ const App = () => {
   const [good, setGood] = useState(0)
   const [neutral, setNeutral] = useState(0)
   const [bad, setBad] = useState(0)
+  const [total, setTotal] = useState(0)
+  const [average, setAverage] = useState(0)
+  const [positive, setPositive] = useState(0)
 
-  const setToGood = (newGoodValue) => {
-    setGood(newGoodValue)
+  const handleGoodClicks = () => {
+    const updatedGood = good + 1
+    const updatedGoodTotal = updatedGood + neutral + bad
+    
+    setGood(updatedGood)
+    setTotal(updatedGoodTotal)
+    setAverage((updatedGood + (bad * -1)) / updatedGoodTotal)
+    setPositive(
+      (updatedGood / updatedGoodTotal) * 100
+    )
   }
 
-  const setToNeutral = (newNeutralValue) => {
-    setNeutral(newNeutralValue)
+  const handleNeutralClicks = () => {
+    const updatedNeutral = neutral + 1
+    const updatedNeutralTotal = good + updatedNeutral + bad
+
+    setNeutral(updatedNeutral)
+    setTotal(updatedNeutralTotal)
+    setAverage((good + (bad * -1)) / updatedNeutralTotal)
+    setPositive(
+      (good / updatedNeutralTotal) * 100
+    )
   }
 
-  const setToBad = (newBadValue) => {
-    setBad(newBadValue)
+  const handleBadClicks = () => {
+    const updatedBad = bad + 1
+    const updatedBadTotal = good + neutral + updatedBad
+
+    setBad(updatedBad)
+    setTotal(updatedBadTotal)
+    setAverage((good + (updatedBad * -1)) / updatedBadTotal)
+    setPositive(
+      (good / updatedBadTotal) * 100
+    )
   }
 
   return (
     <div>
       <Title text='Give feedback' />
       <Button
-        handleClick={() => setToGood(good + 1)} 
+        handleClick={handleGoodClicks} 
         text='Good'      
       />
       <Button
-        handleClick={() => setToNeutral(neutral + 1)} 
+        handleClick={handleNeutralClicks} 
         text='Neutral'      
       />
       <Button
-        handleClick={() => setToBad(bad + 1)} 
+        handleClick={handleBadClicks} 
         text='Bad'      
       />
       <Title text='Statistics' />
       <p>Good {good}</p>
       <p>Neutral {neutral}</p>
       <p>Bad {bad}</p>
+      <p>All {total}</p>
+      <p>Average {average}</p>
+      <p>Positive {positive} %</p>
     </div>
   )
 }
