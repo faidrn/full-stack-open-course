@@ -1,27 +1,40 @@
 const Header = ({ name }) => <h1>{name}</h1>
 
-const Content = (props) => (
-  <div>
-    <Part part={props.parts[0]} />
-    <Part part={props.parts[1]} />
-    <Part part={props.parts[2]} />
-  </div>
-)
+const Content = (props) => {
+  return (
+    <div>
+      <Part part={props.parts[0]} />
+      <Part part={props.parts[1]} />
+      <Part part={props.parts[2]} />
+    </div>
+  )
+}
 
-const Part = ({ part }) => (
-  <p>
-    {part.name} {part.exercises}
-  </p>
-)
+const Part = ({ part }) => {
+  return (
+    <p>
+      {part.name} {part.exercises}
+    </p>
+  )
+}
 
-const Course = ({ course }) => (
-  <div>
-    <Header name={course.name} />
-    <Content parts={course.parts} />
-  </div>
-)
+const Course = ({ course }) => {
+  const total = course.parts.reduce((sum, part) => {
+    return sum + part.exercises
+  }, 0)
 
-const Total = (props) => <h3>Total of {props.total} exercises</h3>
+  return (
+    <div>
+      <Header name={course.name} />
+      <Content parts={course.parts} />
+      <Total total={total} />
+    </div>
+  )
+}
+
+const Total = ({ total }) => <h3>Total of {total} exercises</h3>
+
+
 
 const App = () => {
   const course = {
@@ -46,17 +59,11 @@ const App = () => {
     ],
   }
 
+
+
   return (
     <div>
       <Course course={course} />
-      
-      <Total
-        total={
-          course.parts[0].exercises +
-          course.parts[1].exercises +
-          course.parts[2].exercises
-        }
-      />
     </div>
   )
 }
