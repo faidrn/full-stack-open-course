@@ -1,3 +1,6 @@
+import Note from "./components/Note"
+
+
 function App(props) {
   const { notes } = props
 
@@ -6,9 +9,7 @@ function App(props) {
       <h1>Notes</h1>
       <ul>
         {notes.map(note => 
-          <li key={note.id}>
-            {note.content}
-          </li>
+          <Note key={note.id} note={note} />
         )}
       </ul>
     </div>
