@@ -10,6 +10,14 @@ function App() {
 
   const addPerson = (event) => {
     event.preventDefault()
+
+    const nameExist = persons.some((person) => person.name.trim().toLowerCase() === newName.trim().toLowerCase())
+
+    if (nameExist) {
+      alert(`${newName} is already added to phonebook`)
+      return
+    }
+
     const personObject = {
       name: newName
     }
