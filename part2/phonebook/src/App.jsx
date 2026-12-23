@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import Heading from './components/Heading'
 import Person from './components/Person'
+import Filter from './components/Filter'
+import PersonForm from './components/PersonForm'
 
 
 function App() {
@@ -26,7 +28,8 @@ function App() {
 
     const personObject = {
       name: newName,
-      number: newNumber
+      number: newNumber,
+      id: persons.length + 1
     }
     setPersons(persons.concat(personObject))
     setNewName('')
@@ -54,21 +57,15 @@ function App() {
   return (
     <div>
       <Heading text='Phonebook' />
-      <div>
-        filter shown with <input value={searchFilter} onChange={handleFilterChange} />
-      </div>
+      <Filter searchFilter={searchFilter} handleFilterChange={handleFilterChange} />
       <Heading text='add a new' />
-      <form onSubmit={addPerson}>
-        <div>
-          name: <input value={newName} onChange={handleNameChange} />
-        </div>
-        <div>
-          number: <input value={newNumber} onChange={handleNumberChange} />
-        </div>
-        <div>
-          <button type='submit'>add</button>
-        </div>
-      </form>
+      <PersonForm
+        addPerson={addPerson}
+        newName={newName}
+        handleNameChange={handleNameChange}
+        newNumber={newNumber}
+        handleNumberChange={handleNumberChange}
+      />
       <Heading text='Numbers' />
 
       <div>
