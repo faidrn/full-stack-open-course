@@ -29,6 +29,16 @@
       "name": "otro usuario",
       "number": "12-34",
       "id": "nfD6gsnM-uY"
+    },
+    {
+      "name": "usuario servicio",
+      "number": "12-3456",
+      "id": "A399I7qBn6o"
+    },
+    {
+      "name": "pepito perez",
+      "number": "12-34567",
+      "id": "F6Qj2I8bYRU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
