@@ -3,7 +3,7 @@
     {
       "id": "1",
       "content": "HTML is easy",
-      "important": true
+      "important": false
     },
     {
       "id": "2",
@@ -17,7 +17,7 @@
     },
     {
       "content": "aaaaa",
-      "important": true,
+      "important": false,
       "id": "E2iwJVxcGDc"
     },
     {
@@ -39,6 +39,16 @@
       "content": "esta es una nota",
       "important": false,
       "id": "LKC_MLFDvbc"
+    },
+    {
+      "content": "mi nueva nota",
+      "important": true,
+      "id": "gGvDlfJwMmA"
+    },
+    {
+      "content": "sssssssssssssss",
+      "important": true,
+      "id": "LZ3CXcXxqlk"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
