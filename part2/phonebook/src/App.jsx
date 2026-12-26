@@ -51,6 +51,16 @@ function App() {
             )
             setNewName('')
             setNewNumber('')
+            showNotification(`Updated ${response.data.name}'s number`, 'success')
+          })
+          .catch(() => {
+            showNotification(
+              `Information of ${existingPerson.name} has already been removed from server`,
+              'error'
+            )
+            setPersons(persons.filter((person) => person.id !== existingPerson.id))
+            setNewName('')
+            setNewNumber('')
           })
         
         return
@@ -74,8 +84,8 @@ function App() {
 
   }
 
-  const showNotification = (message) => {
-    setNotification({ message })
+  const showNotification = (message, type = 'success') => {
+    setNotification({ message, type })
     setTimeout(() => {
       setNotification(null)
     }, 5000)
@@ -100,6 +110,14 @@ function App() {
       personService
         .remove(person.id)
         .then(() => {
+          setPersons(persons.filter((p) => p.id !== person.id))
+          showNotification(`Deleted ${person.name}`, 'success')
+        })
+        .catch(() => {
+          showNotification(
+            `Information of ${person.name} has already been removed from server`,
+            'error'
+          )
           setPersons(persons.filter((p) => p.id !== person.id))
         })
     }
