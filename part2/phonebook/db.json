@@ -2,7 +2,7 @@
   "persons": [
     {
       "name": "Arto Hellas",
-      "number": "040-123456",
+      "number": "02-123",
       "id": "1"
     },
     {
@@ -29,6 +29,11 @@
       "name": "pepito perez",
       "number": "12-34567",
       "id": "F6Qj2I8bYRU"
+    },
+    {
+      "name": "arto hellas",
+      "number": "02-123",
+      "id": "0aDlHgJxilc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

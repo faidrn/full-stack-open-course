@@ -23,11 +23,35 @@ function App() {
   const addPerson = (event) => {
     event.preventDefault()
 
-    const nameExist = persons.some((person) => person.name.trim().toLowerCase() === newName.trim().toLowerCase())
+    const existingPerson = persons.find(
+      (person) => person.name.trim().toLowerCase() === newName.toLowerCase()
+    )
 
-    if (nameExist) {
-      alert(`${newName} is already added to phonebook`)
-      return
+    if (existingPerson) {
+      const confirmReplace = window.confirm(
+        `${existingPerson.name} is already added to phonebook, replace the old number with a new one?`
+      )
+
+      if (confirmReplace) {
+        const updatedPerson = {
+          ...existingPerson,
+          number: newNumber,
+        }
+
+        personService
+          .update(existingPerson.id, updatedPerson)
+          .then((response) => {
+            setPersons(
+              persons.map((person) =>
+                person.id !== existingPerson.id ? person : response.data
+              )
+            )
+            setNewName('')
+            setNewNumber('')
+          })
+        
+        return
+      }
     }
 
     const personObject = {
@@ -68,6 +92,7 @@ function App() {
         })
     }
   }
+
 
   const personsToShow = persons.filter((person) =>
     person.name.toLowerCase().includes(searchFilter.toLowerCase())
