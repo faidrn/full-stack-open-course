@@ -1,6 +1,11 @@
-const Person = ({ name, number }) => {
+const Person = ({ person, handleDelete }) => {
     return (
-        <p>{name} {number}</p>
+        <div>
+            <p>
+                {person.name} {person.number} {' '}
+                <button onClick={() => handleDelete(person)}>delete</button>
+            </p>
+        </div>
     )
 }
 
