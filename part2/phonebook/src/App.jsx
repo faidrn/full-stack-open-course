@@ -4,6 +4,7 @@ import Person from './components/Person'
 import Filter from './components/Filter'
 import PersonForm from './components/PersonForm'
 import personService from './services/persons'
+import Notification from './components/Notification'
 
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [searchFilter, setSearchFilter] = useState('')
+  const [notification, setNotification] = useState(null)
 
   useEffect(() => {
     personService
@@ -27,6 +29,7 @@ function App() {
       (person) => person.name.trim().toLowerCase() === newName.toLowerCase()
     )
 
+    // Actualizar número de una persona existente
     if (existingPerson) {
       const confirmReplace = window.confirm(
         `${existingPerson.name} is already added to phonebook, replace the old number with a new one?`
@@ -59,14 +62,23 @@ function App() {
       number: newNumber
     }
 
+    // Crear persona nueva
     personService
       .create(personObject)
       .then(response => {
         setPersons(persons.concat(response.data))
         setNewName('')
         setNewNumber('')
+        showNotification(`Added ${response.data.name}`)
       })
 
+  }
+
+  const showNotification = (message) => {
+    setNotification({ message })
+    setTimeout(() => {
+      setNotification(null)
+    }, 5000)
   }
 
 
@@ -101,6 +113,7 @@ function App() {
   return (
     <div>
       <Heading text='Phonebook' />
+      <Notification notification={notification} />
       <Filter searchFilter={searchFilter} handleFilterChange={handleFilterChange} />
       <Heading text='add a new' />
       <PersonForm
