@@ -8,13 +8,7 @@ const getAll = () => {
     return request.then(response => response.data)
 }
 
-const getCountry = () => {
-    const request = axios.get(baseUrl)
-
-    return request.then(response => response.data)
-}
 
 export default {
-    getAll,
-    getCountry
+    getAll
 }

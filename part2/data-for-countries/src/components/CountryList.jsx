@@ -1,7 +1,12 @@
 import CountryDetail from "./CountryDetail"
 
 
-const CountryList = ({ countries, query }) => {
+const CountryList = ({ 
+    countries, 
+    query, 
+    selectedCountry,
+    onSelectCountry 
+}) => {
     if (!query.trim()) return null
 
     if (countries.length > 10) {
@@ -9,16 +14,27 @@ const CountryList = ({ countries, query }) => {
     }
 
     if (countries.length > 1){
+        if (selectedCountry) {
+            return (
+                <div>
+                    <button onClick={() => onSelectCountry(null)}>back to list</button>
+                    <CountryDetail country={selectedCountry} />
+                </div>
+            )    
+        }
+
         return (
-            <ul>
-                {countries.map((country) => (
-                    <li
-                        key={country.cca3 || country.name.common}
-                    >
-                        {country.name.common}
+        <ul>
+            {countries.map((country) => {
+                const id = country.cca3 || country.name.common
+                return (
+                    <li key={id}>
+                    {country.name.common}{' '}
+                    <button onClick={() => onSelectCountry(country)}>show</button>
                     </li>
-                ))}
-            </ul>
+                )
+            })}
+        </ul>
         )
     }
 
