@@ -1,4 +1,6 @@
 const express = require('express')
+const mongoose = require('mongoose')
+
 const app = express()
 
 app.use(express.json())
@@ -6,22 +8,47 @@ app.use(express.json())
 app.use(express.static('dist'))
 
 let notes = [
-  {
-    id: 1,
-    content: "HTML is easy",
-    important: true
-  },
-  {
-    id: 2,
-    content: "Browser can execute only JavaScript",
-    important: false
-  },
-  {
-    id: 3,
-    content: "GET and POST are the most important methods of HTTP protocol",
-    important: true
-  }
+    {
+        id: 1,
+        content: "HTML is easy",
+        important: true
+    },
+    {
+        id: 2,
+        content: "Browser can execute only JavaScript",
+        important: false
+    },
+    {
+        id: 3,
+        content: "GET and POST are the most important methods of HTTP protocol",
+        important: true
+    }
 ]
+
+
+const password = process.argv[2]
+
+const url = `mongodb+srv://fullstack:${password}@cluster0.ntqiaxo.mongodb.net/noteApp`
+
+mongoose.set('strictQuery', false)
+
+mongoose.connect(url)
+
+const noteSchema = new mongoose.Schema({
+    content: String,
+    important: Boolean,
+})
+
+noteSchema.set('toJSON', {
+    transform: (document, returnObject) => {
+        returnObject.id = returnObject._id.toString()
+        delete returnObject._id
+        delete returnObject.__v
+    }
+})
+
+const Note = mongoose.model('Note', noteSchema)
+
 
 const generateId = () => {
     const maxId = notes.length > 0
@@ -31,6 +58,7 @@ const generateId = () => {
     return maxId + 1
 }
 
+// guardar
 app.post('/api/notes', (request, response) => {
     const body = request.body
 
@@ -56,7 +84,9 @@ app.get('/', (request, response) => {
 })
 
 app.get('/api/notes', (request, response) => {
-    response.json(notes)
+    Note.find({}).then(notes => {
+        response.json(notes)
+    })
 })
 
 app.get('/api/notes/:id', (request, response) => {
