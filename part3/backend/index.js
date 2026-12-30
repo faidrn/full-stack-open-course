@@ -1,5 +1,6 @@
+require('dotenv').config()
 const express = require('express')
-const mongoose = require('mongoose')
+const Note = require('./models/note')
 
 const app = express()
 
@@ -26,29 +27,6 @@ let notes = [
 ]
 
 
-const password = process.argv[2]
-
-const url = `mongodb+srv://fullstack:${password}@cluster0.ntqiaxo.mongodb.net/noteApp`
-
-mongoose.set('strictQuery', false)
-
-mongoose.connect(url)
-
-const noteSchema = new mongoose.Schema({
-    content: String,
-    important: Boolean,
-})
-
-noteSchema.set('toJSON', {
-    transform: (document, returnObject) => {
-        returnObject.id = returnObject._id.toString()
-        delete returnObject._id
-        delete returnObject.__v
-    }
-})
-
-const Note = mongoose.model('Note', noteSchema)
-
 
 const generateId = () => {
     const maxId = notes.length > 0
@@ -62,21 +40,21 @@ const generateId = () => {
 app.post('/api/notes', (request, response) => {
     const body = request.body
 
-    if (!body.content) {
+    if (body.content === undefined) {
         return response.status(400).json({
             error: 'content missing'
         })
     }
 
-    const note = {
+    const note =  new Note({
         content: body.content,
-        import: Boolean(body.important) || false,
-        id: generateId(),
-    }
+        important: Boolean(body.important) || false,
+    })
 
-  notes = notes.concat(note)
+    note.save().then(savedNote => {
+        response.json(savedNote)
+    })
   
-  response.json(note)
 })
 
 app.get('/', (request, response) => {
@@ -90,14 +68,9 @@ app.get('/api/notes', (request, response) => {
 })
 
 app.get('/api/notes/:id', (request, response) => {
-    const id = Number(request.params.id)
-    const note = notes.find(note => note.id === id)
-    
-    if (note) {
+    Note.findById(request.params.id).then(note => {
         response.json(note)
-    } else {
-        response.status(404).end()
-    }
+    })
 })
 
 app.delete('/api/notes/:id', (request, response) => {
@@ -108,7 +81,7 @@ app.delete('/api/notes/:id', (request, response) => {
 })
 
 
-const PORT = process.env.PORT || 3001
+const PORT = process.env.PORT
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`)
 })
