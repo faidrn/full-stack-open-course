@@ -1,0 +1,7 @@
+PUT http://localhost:3001/api/notes/6b3937ea4df18c16cb3b888e
+Content-Type: application/json
+
+{
+    "content": "Actualizando nota",
+    "important": false
+}
